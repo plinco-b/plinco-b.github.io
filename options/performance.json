@@ -278,7 +278,7 @@
    "value": 2494.0,
    "valueBid": 2176.0,
    "contracts": 93,
-   "spot": null
+   "spot": 17.73
   }
  ],
  "trades": [
@@ -386,5 +386,5 @@
   "date": "2026-11-20",
   "pnl": -10312.06
  },
- "generated": "2026-11-27"
+ "generated": "2026-11-28"
 }
