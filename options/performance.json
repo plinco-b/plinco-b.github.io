@@ -310,7 +310,15 @@
    "value": 2641.5,
    "valueBid": 1863.0,
    "contracts": 93,
-   "spot": null
+   "spot": 17.86
+  },
+  {
+   "date": "2026-12-04",
+   "invested": 12458.56,
+   "value": 2252.5,
+   "valueBid": 1923.0,
+   "contracts": 93,
+   "spot": 17.7
   }
  ],
  "trades": [
@@ -405,10 +413,10 @@
   }
  ],
  "firstTrade": "2026-10-07",
- "asof": "2026-12-03",
+ "asof": "2026-12-04",
  "invested": 12458.56,
- "value": 2641.5,
- "valueBid": 1863.0,
+ "value": 2252.5,
+ "valueBid": 1923.0,
  "contracts": 93,
  "best": {
   "date": "2026-10-23",
@@ -418,5 +426,5 @@
   "date": "2026-11-20",
   "pnl": -10312.06
  },
- "generated": "2026-12-03"
+ "generated": "2026-12-04"
 }
