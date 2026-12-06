@@ -6,7 +6,9 @@
    "value": null,
    "valueBid": null,
    "contracts": 30,
-   "spot": 21.62
+   "spot": 21.62,
+   "elasticity": null,
+   "ivBorrowed": null
   },
   {
    "date": "2026-10-08",
@@ -14,7 +16,9 @@
    "value": null,
    "valueBid": null,
    "contracts": 32,
-   "spot": 22.63
+   "spot": 22.63,
+   "elasticity": null,
+   "ivBorrowed": null
   },
   {
    "date": "2026-10-09",
@@ -22,7 +26,9 @@
    "value": null,
    "valueBid": null,
    "contracts": 32,
-   "spot": 22.5
+   "spot": 22.5,
+   "elasticity": null,
+   "ivBorrowed": null
   },
   {
    "date": "2026-10-12",
@@ -30,7 +36,9 @@
    "value": null,
    "valueBid": null,
    "contracts": 68,
-   "spot": 21.96
+   "spot": 21.96,
+   "elasticity": null,
+   "ivBorrowed": null
   },
   {
    "date": "2026-10-13",
@@ -38,7 +46,9 @@
    "value": 10677.0,
    "valueBid": 9918.0,
    "contracts": 68,
-   "spot": 21.76
+   "spot": 21.76,
+   "elasticity": 4.06,
+   "ivBorrowed": 1
   },
   {
    "date": "2026-10-14",
@@ -46,7 +56,9 @@
    "value": 11592.5,
    "valueBid": 10249.0,
    "contracts": 93,
-   "spot": 21.48
+   "spot": 21.48,
+   "elasticity": 4.37,
+   "ivBorrowed": 1
   },
   {
    "date": "2026-10-15",
@@ -54,7 +66,9 @@
    "value": 14567.5,
    "valueBid": 13875.0,
    "contracts": 93,
-   "spot": 22.99
+   "spot": 22.99,
+   "elasticity": 4.38,
+   "ivBorrowed": 1
   },
   {
    "date": "2026-10-16",
@@ -62,7 +76,9 @@
    "value": 11501.5,
    "valueBid": 10665.0,
    "contracts": 93,
-   "spot": 21.49
+   "spot": 21.49,
+   "elasticity": 4.41,
+   "ivBorrowed": 1
   },
   {
    "date": "2026-10-19",
@@ -70,7 +86,9 @@
    "value": 10962.0,
    "valueBid": 10135.0,
    "contracts": 93,
-   "spot": 21.54
+   "spot": 21.54,
+   "elasticity": 4.49,
+   "ivBorrowed": 1
   },
   {
    "date": "2026-10-20",
@@ -78,7 +96,9 @@
    "value": 13853.5,
    "valueBid": 12570.0,
    "contracts": 93,
-   "spot": 22.71
+   "spot": 22.71,
+   "elasticity": 4.39,
+   "ivBorrowed": 1
   },
   {
    "date": "2026-10-21",
@@ -86,7 +106,9 @@
    "value": 13823.5,
    "valueBid": 12732.0,
    "contracts": 93,
-   "spot": 22.98
+   "spot": 22.98,
+   "elasticity": 4.44,
+   "ivBorrowed": 1
   },
   {
    "date": "2026-10-22",
@@ -94,7 +116,9 @@
    "value": 17190.5,
    "valueBid": 16283.0,
    "contracts": 93,
-   "spot": 24.1
+   "spot": 24.1,
+   "elasticity": 4.34,
+   "ivBorrowed": 1
   },
   {
    "date": "2026-10-23",
@@ -102,7 +126,9 @@
    "value": 18241.0,
    "valueBid": 16577.0,
    "contracts": 93,
-   "spot": 24.64
+   "spot": 24.64,
+   "elasticity": 4.34,
+   "ivBorrowed": 1
   },
   {
    "date": "2026-10-26",
@@ -110,7 +136,9 @@
    "value": 15152.0,
    "valueBid": 13938.0,
    "contracts": 93,
-   "spot": 23.52
+   "spot": 23.52,
+   "elasticity": 4.44,
+   "ivBorrowed": 2
   },
   {
    "date": "2026-10-27",
@@ -118,7 +146,9 @@
    "value": 13813.0,
    "valueBid": 12887.0,
    "contracts": 93,
-   "spot": 22.98
+   "spot": 22.98,
+   "elasticity": 4.46,
+   "ivBorrowed": 1
   },
   {
    "date": "2026-10-28",
@@ -126,7 +156,9 @@
    "value": 14139.5,
    "valueBid": 12739.0,
    "contracts": 93,
-   "spot": 23.21
+   "spot": 23.21,
+   "elasticity": 4.49,
+   "ivBorrowed": 2
   },
   {
    "date": "2026-10-29",
@@ -134,7 +166,9 @@
    "value": 11711.5,
    "valueBid": 10934.0,
    "contracts": 93,
-   "spot": 22.32
+   "spot": 22.32,
+   "elasticity": 4.59,
+   "ivBorrowed": 1
   },
   {
    "date": "2026-10-30",
@@ -142,7 +176,9 @@
    "value": 10346.5,
    "valueBid": 9528.0,
    "contracts": 93,
-   "spot": 21.65
+   "spot": 21.65,
+   "elasticity": 4.63,
+   "ivBorrowed": 2
   },
   {
    "date": "2026-11-02",
@@ -150,7 +186,9 @@
    "value": 11370.5,
    "valueBid": 10730.0,
    "contracts": 93,
-   "spot": 22.2
+   "spot": 22.2,
+   "elasticity": 4.58,
+   "ivBorrowed": 1
   },
   {
    "date": "2026-11-03",
@@ -158,7 +196,9 @@
    "value": 8870.5,
    "valueBid": 8370.0,
    "contracts": 93,
-   "spot": 21.03
+   "spot": 21.03,
+   "elasticity": 4.62,
+   "ivBorrowed": 1
   },
   {
    "date": "2026-11-04",
@@ -166,7 +206,9 @@
    "value": 10478.0,
    "valueBid": 9603.0,
    "contracts": 93,
-   "spot": 22.13
+   "spot": 22.13,
+   "elasticity": 4.7,
+   "ivBorrowed": 1
   },
   {
    "date": "2026-11-05",
@@ -174,7 +216,9 @@
    "value": 4127.5,
    "valueBid": 3726.0,
    "contracts": 93,
-   "spot": 18.44
+   "spot": 18.44,
+   "elasticity": 4.8,
+   "ivBorrowed": 1
   },
   {
    "date": "2026-11-06",
@@ -182,7 +226,9 @@
    "value": 3968.0,
    "valueBid": 3658.0,
    "contracts": 93,
-   "spot": 18.81
+   "spot": 18.81,
+   "elasticity": 4.92,
+   "ivBorrowed": 1
   },
   {
    "date": "2026-11-09",
@@ -190,7 +236,9 @@
    "value": 4225.0,
    "valueBid": 3764.0,
    "contracts": 93,
-   "spot": 19.4
+   "spot": 19.4,
+   "elasticity": 4.84,
+   "ivBorrowed": 1
   },
   {
    "date": "2026-11-10",
@@ -198,7 +246,9 @@
    "value": 3473.0,
    "valueBid": 3025.0,
    "contracts": 93,
-   "spot": 18.63
+   "spot": 18.63,
+   "elasticity": 4.72,
+   "ivBorrowed": 1
   },
   {
    "date": "2026-11-12",
@@ -206,7 +256,9 @@
    "value": 3476.5,
    "valueBid": 2885.0,
    "contracts": 93,
-   "spot": 18.92
+   "spot": 18.92,
+   "elasticity": 4.39,
+   "ivBorrowed": 2
   },
   {
    "date": "2026-11-13",
@@ -214,7 +266,9 @@
    "value": 3625.0,
    "valueBid": 3234.0,
    "contracts": 93,
-   "spot": 19.45
+   "spot": 19.45,
+   "elasticity": 4.68,
+   "ivBorrowed": 2
   },
   {
    "date": "2026-11-16",
@@ -222,7 +276,9 @@
    "value": 3641.0,
    "valueBid": 3174.0,
    "contracts": 93,
-   "spot": 19.41
+   "spot": 19.41,
+   "elasticity": 4.73,
+   "ivBorrowed": 2
   },
   {
    "date": "2026-11-17",
@@ -230,7 +286,9 @@
    "value": 3014.0,
    "valueBid": 2685.0,
    "contracts": 93,
-   "spot": 18.18
+   "spot": 18.18,
+   "elasticity": 4.45,
+   "ivBorrowed": 2
   },
   {
    "date": "2026-11-18",
@@ -238,7 +296,9 @@
    "value": 2583.5,
    "valueBid": 2200.0,
    "contracts": 93,
-   "spot": 17.33
+   "spot": 17.33,
+   "elasticity": 4.5,
+   "ivBorrowed": 2
   },
   {
    "date": "2026-11-19",
@@ -246,7 +306,9 @@
    "value": 2168.0,
    "valueBid": 1686.0,
    "contracts": 93,
-   "spot": 16.26
+   "spot": 16.26,
+   "elasticity": 3.13,
+   "ivBorrowed": 4
   },
   {
    "date": "2026-11-20",
@@ -254,7 +316,9 @@
    "value": 2146.5,
    "valueBid": 1548.0,
    "contracts": 93,
-   "spot": 15.77
+   "spot": 15.77,
+   "elasticity": 3.0,
+   "ivBorrowed": 3
   },
   {
    "date": "2026-11-23",
@@ -262,7 +326,9 @@
    "value": 2495.5,
    "valueBid": 1929.0,
    "contracts": 93,
-   "spot": 17.1
+   "spot": 17.1,
+   "elasticity": 3.18,
+   "ivBorrowed": 3
   },
   {
    "date": "2026-11-25",
@@ -270,7 +336,9 @@
    "value": 2331.0,
    "valueBid": 1776.0,
    "contracts": 93,
-   "spot": 17.11
+   "spot": 17.11,
+   "elasticity": 3.31,
+   "ivBorrowed": 3
   },
   {
    "date": "2026-11-27",
@@ -278,7 +346,9 @@
    "value": 2494.0,
    "valueBid": 2176.0,
    "contracts": 93,
-   "spot": 17.73
+   "spot": 17.73,
+   "elasticity": 3.45,
+   "ivBorrowed": 3
   },
   {
    "date": "2026-11-30",
@@ -286,7 +356,9 @@
    "value": 2569.5,
    "valueBid": 1899.0,
    "contracts": 93,
-   "spot": 17.07
+   "spot": 17.07,
+   "elasticity": 2.91,
+   "ivBorrowed": 3
   },
   {
    "date": "2026-12-01",
@@ -294,7 +366,9 @@
    "value": 2231.5,
    "valueBid": 1989.0,
    "contracts": 93,
-   "spot": 17.46
+   "spot": 17.46,
+   "elasticity": 3.33,
+   "ivBorrowed": 3
   },
   {
    "date": "2026-12-02",
@@ -302,7 +376,9 @@
    "value": 2279.0,
    "valueBid": 1903.0,
    "contracts": 93,
-   "spot": 17.85
+   "spot": 17.85,
+   "elasticity": 3.54,
+   "ivBorrowed": 3
   },
   {
    "date": "2026-12-03",
@@ -310,7 +386,9 @@
    "value": 2641.5,
    "valueBid": 1863.0,
    "contracts": 93,
-   "spot": 17.86
+   "spot": 17.86,
+   "elasticity": 2.99,
+   "ivBorrowed": 3
   },
   {
    "date": "2026-12-04",
@@ -318,7 +396,9 @@
    "value": 2252.5,
    "valueBid": 1923.0,
    "contracts": 93,
-   "spot": 17.7
+   "spot": 17.7,
+   "elasticity": 3.28,
+   "ivBorrowed": 3
   }
  ],
  "trades": [
@@ -412,6 +492,18 @@
    ]
   }
  ],
+ "noVol": [],
+ "elasticity": 3.28,
+ "elasticityMin": 2.91,
+ "elasticityMax": 4.92,
+ "borrowOk": 2,
+ "elasticityFirm": {
+  "min": 4.06,
+  "max": 4.92,
+  "from": "2026-10-13",
+  "to": "2026-11-18",
+  "sessions": 26
+ },
  "firstTrade": "2026-10-07",
  "asof": "2026-12-04",
  "invested": 12458.56,
@@ -426,5 +518,5 @@
   "date": "2026-11-20",
   "pnl": -10312.06
  },
- "generated": "2026-12-05"
+ "generated": "2026-12-06"
 }

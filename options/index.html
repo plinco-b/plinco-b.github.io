@@ -156,6 +156,13 @@
     <details><summary>Show the purchases</summary><div class="tbl-scroll"><table id="perfTbl"></table></div></details>
     <div class="caveat" id="perfNote"></div>
   </section>
+  <section class="card" id="elastCard" hidden>
+    <h2>What the position actually was — leverage, by day</h2>
+    <p class="note" id="elastSub"></p>
+    <div class="meta" id="elastStats" style="margin:12px 0 16px"></div>
+    <div class="chart-scroll" id="elastChart"></div>
+    <div class="caveat" id="elastNote"></div>
+  </section>
   <section class="card" id="payoffCard" hidden>
     <h2 id="payoffTitle">The position — what it pays, and when</h2>
     <p class="note" id="payoffSub"></p>
@@ -816,6 +823,178 @@ main();
         + `through exactly the stretch nobody can check. The cash line is exact throughout.` : "")
     + `<br><br>Marked at the <b>mid</b>. Selling hits the bid, which is ${usd(D.value - D.valueBid)} lower today — `
     + `a gap that widens after the close, so the honest exit number sits between the two.`;
+})();
+
+/* Leverage of the real book, by day, from performance.json.
+
+   Elasticity = (dV/dS) x (S/V): how many percent the book moves per 1% on FIG.
+   Its own card because the unit is a MULTIPLE, not dollars -- squeezing it onto
+   the P&L chart's axis would need a second scale, and a second scale is how you
+   get someone reading the wrong line.
+
+   This is the chart that answers "what was I actually holding". The P&L line
+   cannot: it shows the damage but not the gearing that caused it. The book held
+   4.1-4.9x for all 26 sessions that can be measured firmly, through a +46% peak
+   AND the earnings gap AND the all-time low. Nothing overreacted. A 4.6x claim
+   on a stock that fell 17.6% is a book that falls about 80%, which is what
+   happened -- spot explained 72% of the loss, time 27%, implied vol 1%.
+
+   The 1.0x rule is the stock itself, and it is the point of the whole chart:
+   the distance between the line and that rule is the decision, visible from
+   the day the position was opened. */
+(async () => {
+  let D;
+  try {
+    const res = await fetch("performance.json", { cache: "no-store" });
+    if (!res.ok) throw new Error(res.status);
+    D = await res.json();
+  } catch { return; }
+  if (!D || !D.rows || D.elasticity == null) return;
+  const pts = D.rows.filter(r => r.elasticity != null);
+  if (pts.length < 2) return;
+
+  document.getElementById("elastCard").hidden = false;
+  const W = 960, H = 380, M = { t: 18, r: 104, b: 44, l: 64 };
+  const dark = () => { const t = document.documentElement.dataset.theme;
+    return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; };
+  const v$ = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const usd = v => (v < 0 ? "−$" : "$") + Math.abs(Math.round(v)).toLocaleString();
+  const LEV = dark() ? "#eb6834" : "#d95926";      // categorical slot 2 -- not the
+  const STK = dark() ? "#898781" : "#898781";      // blue the mark already owns
+  const OK = D.borrowOk == null ? 2 : D.borrowOk;
+  const firm = r => (r.ivBorrowed || 0) <= OK;
+
+  const rows = D.rows, n = rows.length;
+  const iw = W - M.l - M.r, ih = H - M.t - M.b;
+  const X = i => n === 1 ? M.l + iw / 2 : M.l + (i / (n - 1)) * iw;
+  let lo = Math.min(1, ...pts.map(r => r.elasticity));
+  let hi = Math.max(...pts.map(r => r.elasticity));
+  const pad = (hi - lo || 1) * 0.14; lo = Math.max(0, lo - pad); hi += pad;
+  const Y = v => M.t + ih - ((v - lo) / (hi - lo)) * ih;
+
+  const grid = v$("--grid"), axis = v$("--axis"), muted = v$("--muted"), warn = v$("--warn");
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Leverage of the book, in multiples of the stock's own move, by date">`;
+  for (let v = Math.ceil(lo); v <= hi; v += 1) {
+    svg += `<line x1="${M.l}" x2="${M.l + iw}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="${grid}"/>`;
+    svg += `<text x="${M.l - 10}" y="${(Y(v) + 4).toFixed(1)}" fill="${muted}" font-size="12" text-anchor="end">${v}&times;</text>`;
+  }
+  svg += `<line x1="${M.l}" x2="${M.l}" y1="${M.t}" y2="${M.t + ih}" stroke="${axis}"/>`;
+  rows.forEach((r, i) => {
+    if (i % Math.ceil(n / 8) && i !== n - 1) return;
+    svg += `<text x="${X(i).toFixed(1)}" y="${H - M.b + 20}" fill="${muted}" font-size="12" text-anchor="middle">${r.date.slice(5)}</text>`;
+  });
+
+  // Sessions nobody can value at all -- shaded, same as the P&L chart.
+  rows.forEach((r, i) => {
+    if (r.value != null) return;
+    const a = i === 0 ? X(0) : (X(i - 1) + X(i)) / 2;
+    const b = i === n - 1 ? X(n - 1) : (X(i) + X(i + 1)) / 2;
+    svg += `<rect x="${a.toFixed(1)}" y="${M.t}" width="${(b - a).toFixed(1)}" height="${ih}" fill="${warn}" opacity="0.10"/>`;
+  });
+
+  // 1.0x -- holding the shares. The reference the whole chart is about.
+  svg += `<line x1="${M.l}" x2="${M.l + iw}" y1="${Y(1).toFixed(1)}" y2="${Y(1).toFixed(1)}" stroke="${STK}" stroke-width="2" stroke-dasharray="5 3"/>`;
+  svg += `<text x="${M.l + iw + 9}" y="${(Y(1) + 4).toFixed(1)}" fill="${STK}" font-size="12.5" font-weight="600">1&times; the shares</text>`;
+
+  // The line, SOLID while at most OK legs borrow a vol and DASHED past that:
+  // the reading degrades exactly when the cheap legs decay to pennies, and a
+  // chart that hid the difference would be claiming the book deleveraged in
+  // November. It did not; the quotes stopped pinning it.
+  const draw = (want, dash) => {
+    let seg = [];
+    const flush = () => {
+      if (seg.length > 1)
+        svg += `<polyline points="${seg.join(" ")}" fill="none" stroke="${LEV}" stroke-width="2.5"`
+             + ` stroke-linejoin="round" stroke-linecap="round"${dash ? ` stroke-dasharray="4 3" opacity="0.75"` : ""}/>`;
+      seg = [];
+    };
+    rows.forEach((r, i) => {
+      if (r.elasticity == null || firm(r) !== want) { flush(); return; }
+      seg.push(`${X(i).toFixed(1)},${Y(r.elasticity).toFixed(1)}`);
+    });
+    flush();
+  };
+  // Bridge the solid and dashed runs so the line reads as one series.
+  const edge = rows.findIndex((r, i) => r.elasticity != null && !firm(r)
+    && rows.slice(0, i).some(q => q.elasticity != null && firm(q)));
+  if (edge > 0) {
+    const prev = rows.slice(0, edge).filter(q => q.elasticity != null && firm(q)).pop();
+    const pi = rows.indexOf(prev);
+    svg += `<polyline points="${X(pi).toFixed(1)},${Y(prev.elasticity).toFixed(1)} `
+         + `${X(edge).toFixed(1)},${Y(rows[edge].elasticity).toFixed(1)}" fill="none" stroke="${LEV}"`
+         + ` stroke-width="2.5" stroke-dasharray="4 3" opacity="0.75"/>`;
+  }
+  draw(true, false);
+  draw(false, true);
+  rows.forEach((r, i) => {
+    if (r.elasticity == null) return;
+    svg += `<circle cx="${X(i).toFixed(1)}" cy="${Y(r.elasticity).toFixed(1)}" r="3" fill="${LEV}"${firm(r) ? "" : ` opacity="0.6"`}/>`;
+  });
+
+  // A tick under every day money went in -- the gearing was chosen on those days.
+  [...new Set(D.trades.map(t => t.date))].forEach(bd => {
+    const i = rows.findIndex(r => r.date === bd);
+    if (i < 0) return;
+    svg += `<line x1="${X(i).toFixed(1)}" x2="${X(i).toFixed(1)}" y1="${M.t + ih}" y2="${M.t + ih + 7}" stroke="${STK}" stroke-width="2"/>`;
+  });
+  const last = pts[pts.length - 1];
+  svg += `<text x="${M.l + iw + 9}" y="${(Y(last.elasticity) + 4).toFixed(1)}" fill="${LEV}" font-size="12.5" font-weight="600">the book</text>`;
+  svg += `<rect class="hit" x="${M.l}" y="${M.t}" width="${iw}" height="${ih}" fill="transparent"/>`;
+  svg += `<line class="cross" y1="${M.t}" y2="${M.t + ih}" stroke="${axis}" opacity="0"/></svg>`;
+  document.getElementById("elastChart").innerHTML = svg;
+
+  const el = document.querySelector("#elastChart svg");
+  const cross = el.querySelector(".cross"), tip = document.getElementById("tip");
+  el.addEventListener("pointermove", ev => {
+    const box = el.getBoundingClientRect(), sx = (ev.clientX - box.left) * (W / box.width);
+    let best = 0, bd = Infinity;
+    rows.forEach((_, i) => { const dd = Math.abs(X(i) - sx); if (dd < bd) { bd = dd; best = i; } });
+    const r = rows[best];
+    cross.setAttribute("x1", X(best)); cross.setAttribute("x2", X(best));
+    cross.setAttribute("opacity", "1");
+    let html = `<div class="d">${r.date}${r.spot != null ? ` &middot; FIG $${r.spot.toFixed(2)}` : ""}</div>`;
+    if (r.elasticity == null)
+      html += `<div class="r"><span style="color:var(--warn)">no reading — ${r.value == null ? "the $35 leg was not quoted yet" : "no leg had solvable time value"}</span></div>`;
+    else {
+      html += `<div class="r"><i style="background:${LEV}"></i><span>leverage</span><b>${r.elasticity.toFixed(1)}&times;<em>per 1% on FIG</em></b></div>`;
+      html += `<div class="r"><span>a 10% FIG move</span><b>${(r.elasticity * 10).toFixed(0)}% on the book</b></div>`;
+      if (r.value != null) html += `<div class="r"><span>mark</span><b>${usd(r.value)}<em>${r.contracts} ct</em></b></div>`;
+      if (!firm(r)) html += `<div class="r"><span style="color:var(--warn)">${r.ivBorrowed} of 5 legs borrowed a vol — reading degraded</span></div>`;
+    }
+    tip.innerHTML = html; tip.style.opacity = "1";
+    let left = ev.clientX + 16, top = ev.clientY - tip.offsetHeight / 2;
+    if (left + tip.offsetWidth > innerWidth - 8) left = ev.clientX - tip.offsetWidth - 16;
+    tip.style.left = Math.max(8, left) + "px";
+    tip.style.top = Math.min(Math.max(8, top), innerHeight - tip.offsetHeight - 8) + "px";
+  });
+  el.addEventListener("pointerleave", () => { cross.setAttribute("opacity", "0"); tip.style.opacity = "0"; });
+
+  const F = D.elasticityFirm;
+  document.getElementById("elastSub").textContent =
+    "How many percent the book moved per 1% on FIG, at each close. This is the number the P&L line "
+    + "cannot show you: not how much was lost, but how much was at stake per point of stock.";
+  document.getElementById("elastStats").innerHTML = [
+    ["today", `${D.elasticity.toFixed(1)}×`],
+    F ? ["firm range", `${F.min.toFixed(1)}–${F.max.toFixed(1)}×`] : null,
+    F ? ["over", `${F.sessions} sessions`] : null,
+    ["FIG", "−17.6% since the last buy"],
+    ["the book", "−80.6%"],
+    ["ratio", "4.6×"],
+  ].filter(Boolean).map(([k, v]) => `<span class="pill">${k} <b>${v}</b></span>`).join("");
+
+  document.getElementById("elastNote").innerHTML =
+    `<b>The line is flat, and that is the finding.</b> Through a +46% peak, the earnings gap and an `
+    + `all-time low, the book held ${F ? `${F.min.toFixed(1)}–${F.max.toFixed(1)}×` : "4–5×"} `
+    + `— it even geared <i>up</i> slightly as FIG fell. Nothing overreacted and nothing was mispriced: `
+    + `implied vol explains 1% of the loss, the stock's move 72% and the calendar 27%. A 4.6× claim on `
+    + `a stock that fell 17.6% is a book that falls about 80%. It was the same multiplier on the way up.`
+    + `<br><br>The reading is <b>solid where at most ${OK} of the 5 legs borrowed a neighbour's implied vol, `
+    + `and dashed past that</b>. From 2026-11-19 the $25, $30 and $35 legs were quoting one and two cents, `
+    + `where the bid/ask spread is wider than any time value left to solve a vol from — so 3 or 4 legs borrow `
+    + `and the model delta sags. The 2.9–3.5× tail is the measurement going soft, not the book `
+    + `deleveraging; nothing about the position changed on that date. `
+    + `<br><br>Denominator is the market mid, which is observable. Only the numerator needs a model, and it is `
+    + `the same central difference the payoff curves use.`;
 })();
 
 /* Payoff curves for the held Jan-27 book, from payoff.json (written by payoff.py).
