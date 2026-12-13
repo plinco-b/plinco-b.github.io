@@ -446,9 +446,9 @@
    "value": 1436.5,
    "valueBid": 1192.0,
    "contracts": 93,
-   "spot": null,
-   "elasticity": null,
-   "ivBorrowed": null
+   "spot": 15.58,
+   "elasticity": 3.02,
+   "ivBorrowed": 4
   }
  ],
  "trades": [
@@ -543,7 +543,7 @@
   }
  ],
  "noVol": [],
- "elasticity": 2.62,
+ "elasticity": 3.02,
  "elasticityMin": 2.62,
  "elasticityMax": 4.92,
  "borrowOk": 2,
@@ -568,5 +568,5 @@
   "date": "2026-12-11",
   "pnl": -11022.06
  },
- "generated": "2026-12-11"
+ "generated": "2026-12-12"
 }
