@@ -466,6 +466,16 @@
    "value": 1019.5,
    "valueBid": 900.0,
    "contracts": 93,
+   "spot": 14.6,
+   "elasticity": 3.39,
+   "ivBorrowed": 4
+  },
+  {
+   "date": "2026-12-16",
+   "invested": 12458.56,
+   "value": 1112.5,
+   "valueBid": 914.0,
+   "contracts": 93,
    "spot": null,
    "elasticity": null,
    "ivBorrowed": null
@@ -563,7 +573,7 @@
   }
  ],
  "noVol": [],
- "elasticity": 2.99,
+ "elasticity": 3.39,
  "elasticityMin": 2.62,
  "elasticityMax": 4.92,
  "borrowOk": 2,
@@ -575,10 +585,10 @@
   "sessions": 26
  },
  "firstTrade": "2026-10-07",
- "asof": "2026-12-15",
+ "asof": "2026-12-16",
  "invested": 12458.56,
- "value": 1019.5,
- "valueBid": 900.0,
+ "value": 1112.5,
+ "valueBid": 914.0,
  "contracts": 93,
  "best": {
   "date": "2026-10-23",
@@ -588,5 +598,5 @@
   "date": "2026-12-15",
   "pnl": -11439.06
  },
- "generated": "2026-12-15"
+ "generated": "2026-12-16"
 }
